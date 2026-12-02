@@ -42,6 +42,25 @@ void Show_Tasks(const std::vector<Task_struct> &Tasks)
     std::cout<<"\n\n";
 }
 
+
+void Show_Tasks_And_Desc(const std::vector<Task_struct> &Tasks)
+{
+    int quatity = 1;
+    for (Task_struct x : Tasks)
+    {
+        if(x.is_done == true)
+        {
+            std::cout<<quatity<<") "<<x.task_name<<"   done\n";
+            std::cout<<"description:  "<<x.task_des<<"\n";
+        }else{
+            std::cout<<quatity<<") "<<x.task_name<<"\n";
+            std::cout<<"description:  "<<x.task_des<<"\n";
+        }
+        quatity++;
+    }
+    std::cout<<"\n\n";
+}
+
 void Done_Task(std::vector<Task_struct>& Tasks)
 {
     Show_Tasks(Tasks);

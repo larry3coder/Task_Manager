@@ -21,7 +21,7 @@ int main()
 
         }else if(select_opt == "show")
         {
-            Show_Tasks(Tasks);
+            Show_Tasks_And_Desc(Tasks);
 
         }else if(select_opt == "done")
         {
