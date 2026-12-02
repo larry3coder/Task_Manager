@@ -68,7 +68,7 @@ void Done_Task(std::vector<Task_struct>& Tasks)
     std::cout<<"Input id of task u want notice as done\n\n";
     std::cin>>num;
     num -= 1;
-    if(num < 0 || num > Tasks.size())
+    if(num < 0 || num >= Tasks.size())
     {
         std::cout<<"Incorrect id of task\n";
         return;
