@@ -1,0 +1,34 @@
+#include <iostream>
+#include "task.hpp"
+#include "task_manager.hpp"
+int main()
+{
+    std::string select_opt;
+
+    std::vector<Task_struct> Tasks;
+
+    while(true)
+    {
+        Costumer_Greet();
+        std::cin>>select_opt;
+        if(select_opt == "brk")
+        {
+            break;
+        }else if(select_opt == "new")
+        {
+            Add_New_Task(Tasks);
+
+        }else if(select_opt == "show")
+        {
+            Show_Tasks(Tasks);
+
+        }else if(select_opt == "done")
+        {
+            Done_Task(Tasks);
+        }else if(select_opt == "del")
+        {
+            Remove_Task(Tasks);
+        }
+    }
+    return 0;
+}
