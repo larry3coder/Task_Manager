@@ -1,12 +1,13 @@
 #include <iostream>
 #include "task.hpp"
 #include "task_manager.hpp"
+#include "storage.hpp"
+
 int main()
 {
     std::string select_opt;
-
-    std::vector<Task_struct> Tasks;
-
+    std::string filename = "tasks.txt";
+    std::vector<Task_struct> Tasks = Get_Tasks(filename);
     while(true)
     {
         Costumer_Greet();
@@ -30,5 +31,6 @@ int main()
             Remove_Task(Tasks);
         }
     }
+    Save_Tasks(Tasks, filename);
     return 0;
 }

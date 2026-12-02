@@ -1,6 +1,7 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include <fstream>
 #include "task_manager.hpp"
 #include "task.hpp"
 
@@ -16,10 +17,11 @@ void Add_New_Task(std::vector<Task_struct>&Tasks)
     std::string Task_Name;
     std::string Task_Desc;
 
-    std::cout<<"Input a name of your task\n";
+    std::cout<<"Input a name of your task without space\n";
     std::cin>>Task_Name;
     std::cout<<"Input Task Desc\n";
-    std::cin>>Task_Desc;
+    std::cin.ignore();
+    std::getline(std::cin, Task_Desc);
     Tasks.emplace_back(Task_Name, Task_Desc, false);
     std::cout<<"Task added seccesseful\n\n";
 }
